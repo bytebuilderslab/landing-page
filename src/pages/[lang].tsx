@@ -1,4 +1,5 @@
 import Head from "next/head";
+import { absoluteUrl } from "@/lib/site-url";
 import Image from "next/image";
 import Link from "next/link";
 import type { GetStaticPaths, GetStaticProps, InferGetStaticPropsType } from "next";
@@ -61,8 +62,10 @@ export default function LandingPage({
       <Head>
         <title>{t.title}</title>
         <meta name="description" content={t.description} />
-        <link rel="alternate" hrefLang="en" href="/en" />
-        <link rel="alternate" hrefLang="de" href="/de" />
+        <link rel="canonical" href={absoluteUrl(currentBase)} />
+        <link rel="alternate" hrefLang="en" href={absoluteUrl("/en")} />
+        <link rel="alternate" hrefLang="de" href={absoluteUrl("/de")} />
+        <link rel="alternate" hrefLang="x-default" href={absoluteUrl("/")} />
       </Head>
 
       <div className="min-h-screen bg-[var(--color-ink-soft)] text-[var(--color-ink)]">

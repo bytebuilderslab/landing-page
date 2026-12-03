@@ -4,13 +4,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { getAllArticlesMeta } from "../src/lib/articles.ts";
-
-const DEFAULT_SITE_URL = "https://bytebuilderslab.com";
-
-function normalizeSiteUrl(value) {
-  if (!value) return DEFAULT_SITE_URL;
-  return value.endsWith("/") ? value.slice(0, -1) : value;
-}
+import { absoluteUrl } from "../src/lib/site-url.ts";
 
 function escapeXml(value) {
   return value
@@ -21,7 +15,7 @@ function escapeXml(value) {
     .replace(/>/g, "&gt;");
 }
 
-function buildSitemapXml(siteUrl) {
+function buildSitemapXml() {
   const staticPages = [
     { path: "/en", lastModified: undefined, changeFrequency: "weekly", priority: "1.0" },
     { path: "/de", lastModified: undefined, changeFrequency: "weekly", priority: "0.9" },
@@ -39,7 +33,7 @@ function buildSitemapXml(siteUrl) {
   const urls = [...staticPages, ...articlePages]
     .map(({ path, lastModified, changeFrequency, priority }) => {
       const fields = [
-        `<loc>${escapeXml(`${siteUrl}${path}`)}</loc>`,
+        `<loc>${escapeXml(absoluteUrl(path))}</loc>`,
         lastModified ? `<lastmod>${escapeXml(lastModified)}</lastmod>` : "",
         `<changefreq>${changeFrequency}</changefreq>`,
         `<priority>${priority}</priority>`,
@@ -56,5 +50,5 @@ function buildSitemapXml(siteUrl) {
 }
 
 const outFile = path.join(process.cwd(), "out", "sitemap.xml");
-fs.writeFileSync(outFile, buildSitemapXml(normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL)));
+fs.writeFileSync(outFile, buildSitemapXml());
 console.log(`sitemap: wrote ${outFile}`);
