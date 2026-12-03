@@ -1,4 +1,5 @@
 import Head from "next/head";
+import { absoluteUrl } from "@/lib/site-url";
 import Link from "next/link";
 import type { GetStaticProps, InferGetStaticPropsType } from "next";
 import { ArrowRightIcon } from "@heroicons/react/20/solid";
@@ -35,6 +36,7 @@ export default function ArticlesIndex({
           name="description"
           content="Example search-focused articles powered by Markdown and frontmatter."
         />
+        <link rel="canonical" href={absoluteUrl("/articles")} />
       </Head>
 
       <div className="min-h-screen bg-[var(--color-ink-soft)] text-[var(--color-ink)]">

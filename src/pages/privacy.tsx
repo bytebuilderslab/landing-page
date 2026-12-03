@@ -1,4 +1,5 @@
 import Head from "next/head";
+import { absoluteUrl } from "@/lib/site-url";
 import Link from "next/link";
 import type { GetStaticProps } from "next";
 
@@ -186,6 +187,7 @@ export default function PrivacyPage() {
           name="description"
           content="Datenschutzerklärung und Privacy Notice von ByteBuildersLab (nDSG)."
         />
+        <link rel="canonical" href={absoluteUrl("/privacy")} />
       </Head>
 
       <div className="min-h-screen bg-[var(--color-ink-soft)] text-[var(--color-ink)]">

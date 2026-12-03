@@ -1,4 +1,5 @@
 import Head from "next/head";
+import { absoluteUrl } from "@/lib/site-url";
 import Link from "next/link";
 import type { GetStaticPaths, GetStaticProps, InferGetStaticPropsType } from "next";
 import { ArrowLeftIcon, ArrowRightIcon } from "@heroicons/react/20/solid";
@@ -59,6 +60,8 @@ export default function ArticlePage({
         <meta property="og:title" content={article.title} />
         <meta property="og:description" content={article.description} />
         <meta property="og:type" content="article" />
+        <meta property="og:url" content={absoluteUrl(`/articles/${article.slug}`)} />
+        <link rel="canonical" href={absoluteUrl(`/articles/${article.slug}`)} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
